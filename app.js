@@ -37,6 +37,29 @@
       var xs = seed.cars.filter(function (c) { return c.id === 'xc40'; })[0];
       if (x && xs && !x.paintCode) { x.paintCode = xs.paintCode; x.paintName = xs.paintName; x.paintHex = xs.paintHex; }
     }
+    if (v < 4) {
+      // Full VW schedule for the GTI. Only changes fields still at their old seed value, so the user's edits stay.
+      var g = db.cars.filter(function (c) { return c.id === 'gti'; })[0];
+      var gs = seed.cars.filter(function (c) { return c.id === 'gti'; })[0];
+      var OLD = {
+        dsg: { notes: 'No record in Carfax. Shop job.' },
+        plugs: { notes: 'No record. Plan: NGK 06K 905 601 M (one step colder).' },
+        belt: { mi: null, notes: 'Flagged red at City VW inspection 12.03.25. Quoted $255.04.' },
+        brakefluid: { notes: '' },
+        pads: { name: 'Brake pads', mi: null, mo: null, notes: 'Measured 8 mm on all four.' },
+        coolant: { name: 'Coolant', mi: null, mo: null, notes: 'G12evo exchange.' },
+        battery: { name: 'Battery', mo: null, notes: 'OEM 000 915 089 BC, adaptation done.' },
+        wipers: { notes: 'Flagged yellow 12.03.25.' }
+      };
+      if (g && gs) {
+        gs.items.forEach(function (si) {
+          var cur = g.items.filter(function (it) { return it.id === si.id; })[0];
+          if (!cur) { g.items.push(clone(si)); return; }
+          var o = OLD[si.id]; if (!o) return;
+          Object.keys(o).forEach(function (k) { if ((cur[k] == null ? null : cur[k]) === o[k]) cur[k] = si[k]; });
+        });
+      }
+    }
     db.version = seed.version;
     save();
   }
@@ -200,7 +223,7 @@
         '</div></a>';
     });
 
-    h += '<footer class="foot m"><a href="#/data">Data // stored on device ▸</a>' + BARCODE + '<span>v1.4</span></footer>';
+    h += '<footer class="foot m"><a href="#/data">Data // stored on device ▸</a>' + BARCODE + '<span>v1.5</span></footer>';
     return h;
   }
 
@@ -394,7 +417,7 @@
       '<button class="btn solid" data-act="export">Export backup <span class="arr">▸▸▸</span></button>' +
       '<label class="btn" for="imp">Import backup</label><input id="imp" type="file" accept="application/json,.json" class="sr" data-act="import">' +
       '<button class="btn danger" data-act="reset" style="margin-top:20px">Reset to starting data</button>' +
-      '<footer class="foot m"><span>SRVC v1.4</span>' + BARCODE + '<span>' + db.log.length + ' records</span></footer>';
+      '<footer class="foot m"><span>SRVC v1.5</span>' + BARCODE + '<span>' + db.log.length + ' records</span></footer>';
   }
 
   function viewMissing() { return '<nav class="nav m"><a href="#/">◂ Units</a></nav><div class="empty m box">Not found.</div>'; }

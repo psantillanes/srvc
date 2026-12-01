@@ -2,7 +2,7 @@
 // Intervals: mi = miles, mo = months. "last" = most recent known service.
 // last.assumed marks a base date used because no record exists.
 window.SRVC_SEED = {
-  version: 3,
+  version: 4,
   cars: [
     {
       id: 'gti', unit: '01', name: 'GTI',
@@ -16,18 +16,21 @@ window.SRVC_SEED = {
         { date: '2026-10-27', miles: 58039 }
       ],
       items: [
-        { id: 'dsg', name: 'DSG fluid & filter', mi: 40000, mo: null, last: { date: '2020-01-31', miles: 0, assumed: true }, notes: 'No record in Carfax. Shop job.' },
-        { id: 'plugs', name: 'Spark plugs', mi: 40000, mo: 48, last: { date: '2020-01-31', miles: 0, assumed: true }, notes: 'No record. Plan: NGK 06K 905 601 M (one step colder).' },
-        { id: 'belt', name: 'Serpentine belt', mi: null, mo: null, last: null, flag: 'red', notes: 'Flagged red at City VW inspection 12.03.25. Quoted $255.04.' },
         { id: 'oil', name: 'Oil & filter', mi: 10000, mo: 12, last: { date: '2025-11-21', miles: null, assumed: true }, notes: 'VW 508 00 0W-20, about 5.7 L. Filter 06L 115 562 B, 32 mm cap. Due date taken from the dash reminder.' },
-        { id: 'rotation', name: 'Tire rotation', mi: 10000, mo: null, last: { date: '2025-07-15', miles: 50805 }, notes: '' },
+        { id: 'dsg', name: 'DSG fluid & filter', mi: 40000, mo: null, last: { date: '2020-01-31', miles: 0, assumed: true }, notes: 'No record in Carfax. Shop job. Filter 0GC 325 183 D, fluid G 055 529 A2, about 5 L.' },
+        { id: 'plugs', name: 'Spark plugs', mi: 40000, mo: 48, last: { date: '2020-01-31', miles: 0, assumed: true }, notes: 'No record. NGK 95749 (VW 06K 905 601 K), stock heat range. 601 M only once tuned.' },
+        { id: 'belt', name: 'Serpentine belt', mi: 40000, mo: null, last: null, flag: 'red', notes: 'VW: inspect every 40k. Flagged red at City VW 12.03.25. Quoted $255.04.' },
         { id: 'air', name: 'Engine air filter', mi: 40000, mo: null, last: { date: '2022-09-15', miles: 30144 }, flag: 'yellow', notes: 'Mann 5Q0 129 620 B. Flagged yellow 12.03.25.' },
-        { id: 'wipers', name: 'Wiper blades', mi: null, mo: 12, last: null, flag: 'yellow', notes: 'Flagged yellow 12.03.25.' },
-        { id: 'brakefluid', name: 'Brake fluid', mi: null, mo: 24, last: { date: '2025-07-15', miles: 50805 }, notes: '' },
-        { id: 'coolant', name: 'Coolant', mi: null, mo: null, last: { date: '2025-12-03', miles: 55182 }, notes: 'G12evo exchange.' },
         { id: 'cabin', name: 'Cabin filter', mi: 20000, mo: 24, last: { date: '2025-12-04', miles: 55182 }, notes: '5Q0 819 669' },
-        { id: 'battery', name: 'Battery', mi: null, mo: null, last: { date: '2025-12-04', miles: 55182 }, notes: 'OEM 000 915 089 BC, adaptation done.' },
-        { id: 'pads', name: 'Brake pads', mi: null, mo: null, last: { date: '2025-12-03', miles: 55182 }, notes: 'Measured 8 mm on all four.' }
+        { id: 'brakefluid', name: 'Brake fluid', mi: null, mo: 24, last: { date: '2025-07-15', miles: 50805 }, notes: 'VW: first at 3 years, then every 2. Flushed 07.2025 at Crain VW, so City VW red flag 12.03.25 was not needed.' },
+        { id: 'rotation', name: 'Tire rotation', mi: 10000, mo: null, last: { date: '2025-07-15', miles: 50805 }, notes: '' },
+        { id: 'pads', name: 'Brake pads & rotors · check', mi: 10000, mo: 12, last: { date: '2025-12-03', miles: 55182 }, notes: 'Measured 8 mm all four 12.03.25. Replace pads near 3 mm; check rotors for lip and min. thickness.' },
+        { id: 'tires', name: 'Tires · tread & age', mi: 10000, mo: 12, last: { date: '2025-12-03', miles: 55182 }, notes: '8/32 front, 9/32 rear, under 6 yrs (12.03.25). Replace at 3/32 for winter or 6 yrs old.' },
+        { id: 'coolant', name: 'Coolant · check level', mi: 10000, mo: 12, last: { date: '2025-12-03', miles: 55182 }, notes: 'VW lifetime fill, no replacement interval. G12evo exchange 12.03.25. Top up with G12evo only.' },
+        { id: 'battery', name: 'Battery · test', mi: null, mo: 12, last: { date: '2025-12-04', miles: 55182 }, notes: 'Replaced 12.04.25, OEM 000 915 089 BC, adaptation done. Load test each fall.' },
+        { id: 'chassis', name: 'Underbody · check', mi: 20000, mo: 24, last: { date: '2025-12-03', miles: 55182 }, notes: 'CV boots, steering and suspension joints, exhaust, leaks, lines. All OK 12.03.25.' },
+        { id: 'sunroof', name: 'Sunroof drains & rails', mi: null, mo: 12, last: null, notes: 'Not on the VW schedule. Clear the 4 drains and lube the rails each fall to prevent leaks.' },
+        { id: 'wipers', name: 'Wiper blades', mi: null, mo: 12, last: null, flag: 'yellow', notes: 'Front pair + rear. Flagged yellow 12.03.25.' }
       ],
       scans: []
     },
